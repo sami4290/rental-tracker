@@ -41,6 +41,10 @@ for i,y in enumerate(out['years']):
         q,b,d=(g[k][i] for k in('Annualised yield on borrowing','Borrowing','Days covered'))
         assert abs((n+t('mortgage'))/b*365/d-q)<1e-6,(y['id'],q)
         y['yield']=dict(rate=q,borrowing=b)
+        N='Annualised yield net of mortgage payments'
+        if N in g:
+            assert abs(n/b*365/d-g[N][i])<1e-6,(y['id'],g[N][i])
+            y['yield']['net']=g[N][i]
     print(y['id'],round(n,2))
 import os,base64
 from cryptography.hazmat.primitives import serialization,hashes
