@@ -38,13 +38,13 @@ for i,y in enumerate(out['years']):
     n=t('rent')-t('agent')-t('expenses')-t('mortgage')
     assert abs(n-g['Net cash after mortgage'][i])<.01 and abs(t('rent')-g['Rental income'][i])<.01,(y['id'],n)
     if 'Annualised yield on borrowing' in g:
-        q,b,d=(g[k][i] for k in('Annualised yield on borrowing','Borrowing','Days covered'))
-        assert abs((n+t('mortgage'))/b*365/d-q)<1e-6,(y['id'],q)
-        y['yield']=dict(rate=q,borrowing=b)
-        N='Annualised yield net of mortgage payments'
-        if N in g:
-            assert abs(n/b*365/d-g[N][i])<1e-6,(y['id'],g[N][i])
-            y['yield']['net']=g[N][i]
+        # Full-year basis: monthly items run on at the latest amount; everything else is counted once.
+        v=lambda k:g[k][i]
+        last=lambda k:[(e['row'] if isinstance(e,dict) else e)[2] for e in y[k]][-1]
+        left=max(0,12-len(y['mortgage']));cost=t('agent')+t('expenses')+left*v('Monthly agent fee for the months still to come')
+        gross=t('rent')+left*last('rent')-cost;net=gross-t('mortgage')-left*last('mortgage')
+        assert abs(gross/v('Borrowing')-v('Annualised yield on borrowing'))<1e-6 and abs(net/v('Borrowing')-v('Annualised yield net of mortgage payments'))<1e-6,(y['id'],'yield')
+        y['yield']=dict(rate=gross/v('Borrowing'),net=net/v('Borrowing'),borrowing=v('Borrowing'),left=left)
     print(y['id'],round(n,2))
 import os,base64
 from cryptography.hazmat.primitives import serialization,hashes
