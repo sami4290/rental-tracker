@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Rental tax</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rental tax"><meta name="theme-color" content="#ff4a1c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(sans400.woff2);font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url(sans600.woff2);font-display:swap}
+@font-face{font-family:"Sofia Sans Condensed";font-weight:800;src:url(cond800.woff2);font-display:swap}
+[hidden]{display:none!important}
+#lock{max-width:460px;margin:auto;padding:14vh 20px 40px}#lock h1{font-size:52px}
+#lock input{width:100%;margin:18px 0 10px;padding:0 12px;background:none;border:1.5px solid var(--ink);border-radius:0;font-size:18px}
+.go{width:100%;background:var(--hot);color:var(--on);border:0;font-weight:600;cursor:pointer}
+.plain{background:none;border:1.5px solid var(--ink);padding:0 14px;font-weight:600;cursor:pointer}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f7efec);--soft:light-dark(#5c5552,#b9aca6);--line:light-dark(#dedad8,#3a302c);--hot:#ff4a1c;--on:#160602}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+main,header{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:32px}h2{font-size:28px;margin:36px 0 10px}
+p{margin:4px 0}.soft{color:var(--soft);font-size:14px}
+button,input{font:inherit;color:inherit;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:18px}
+#years{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));margin-top:14px;border-bottom:2px solid var(--ink)}
+#years button{background:none;border:0;padding:8px 4px;font-weight:600;cursor:pointer}
+#years [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font-size:clamp(56px,18vw,96px);margin-top:20px}
+#bars{margin-top:18px}
+.b{position:relative;height:62px;margin-bottom:4px}
+.b i{position:absolute;inset:0 auto 0 0;background:var(--hot)}
+.b.net i{background:var(--ink)}
+.b span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-weight:600}
+.b span.in{color:var(--on);z-index:1}
+.b.net span.in{color:var(--bg)}
+</style>
+<form id="lock" hidden><h1>Rental tax</h1><p>Enter your unlock code. This phone will remember it.</p>
+<input id="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Unlock code"><button class="go">Unlock</button><p id="msg" role="status"></p></form>
+<div id="app" hidden><header><h1>Rental tax tracker</h1><p class="soft" id="upd"></p><nav id="years" aria-label="Tax year"></nav></header>
+<main>
+<div class="big" id="net"></div><p id="netl"></p>
+<div id="bars"></div>
+<style>
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.c u{grid-column:1/-1;height:6px;background:var(--hot);text-decoration:none}
+</style>
+<h2>Where the money went</h2><div id="cats"></div>
+<style>
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
+#tabs button{border:1.5px solid var(--ink);background:none;padding:0 14px;cursor:pointer;font-weight:600}
+#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#q{width:100%;margin-top:10px;padding:0 12px;background:none;border:1.5px solid var(--soft);font-size:16px;border-radius:0}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.r b{white-space:nowrap}.r small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.r em{font-style:normal;background:var(--hot);color:var(--on);padding:0 6px}
+.t{font-weight:600;border-bottom:0}
+</style>
+<h2>Every payment</h2><div id="tabs"></div>
+<input id="q" type="search" placeholder="Search name, category or note" aria-label="Search payments">
+<div id="rows"></div>
+<h2>Days in the UK</h2><div id="days"></div>
+<h2>Still to confirm</h2><div id="notes"></div>
+<p class="soft" style="margin:36px 0">Net cash is a cash figure, not taxable profit. Mortgage payments include capital, which gets no tax relief.</p>
+<p style="margin-bottom:40px"><button class="plain" id="out">Lock this phone</button></p>
+</main></div>
+<script src="app.js"></script></body></html>
+
