@@ -37,6 +37,10 @@ for i,y in enumerate(out['years']):
     t=lambda k:sum((e['row'] if isinstance(e,dict) else e)[2] for e in y[k])
     n=t('rent')-t('agent')-t('expenses')-t('mortgage')
     assert abs(n-g['Net cash after mortgage'][i])<.01 and abs(t('rent')-g['Rental income'][i])<.01,(y['id'],n)
+    if 'Annualised yield on borrowing' in g:
+        q,b,d=(g[k][i] for k in('Annualised yield on borrowing','Borrowing','Days covered'))
+        assert abs((n+t('mortgage'))/b*365/d-q)<1e-6,(y['id'],q)
+        y['yield']=dict(rate=q,borrowing=b)
     print(y['id'],round(n,2))
 import os,base64
 from cryptography.hazmat.primitives import serialization,hashes

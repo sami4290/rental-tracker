@@ -43,6 +43,8 @@ const draw=()=>{
  $('bars').innerHTML=[['Rent in',rent],['Expenses',ex],['Mortgage',mo],['Net cash',net]].map(([l,v],i)=>{
   const p=Math.max(0,v)/max*100,s=`<span${'>'}${l}<b>${gbp(v)}</b></span>`;
   return `<div class="b${i===3?' net':''}"><i style="width:${p}%"></i>${s}<span class="in" aria-hidden="true" style="clip-path:inset(0 ${100-p}% 0 0)">${l}<b>${gbp(v)}</b></span></div>`}).join('');
+ const yl=y.yield,ye=$('yield');if(ye)ye.hidden=!yl;
+ if(yl&&ye)ye.innerHTML=`<span>Annualised yield on £${esc(yl.borrowing.toLocaleString('en-GB'))} borrowing</span><b>${(yl.rate*100).toFixed(1).replace('-','\u2212')}%</b><small>Rent less expenses, before mortgage payments</small>`;
  const c={};rows(y,'agent').forEach(e=>{const k=/rent protection/i.test(e.r[1])?'Insurance':'Management fees';c[k]=(c[k]||0)+e.r[2]});
  rows(y,'expenses').forEach(e=>c[e.r[3]]=(c[e.r[3]]||0)+e.r[2]);
  const cs=Object.entries(c).sort((a,b)=>b[1]-a[1]);
